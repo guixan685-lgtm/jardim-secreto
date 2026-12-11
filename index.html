@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4ab8e" />
+    <meta name="description" content="Um jardim secreto feito com carinho para Mariana." />
+    <title>Para Mariana — Jardim Secreto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="Jardim 3D de Mariana"></canvas>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Jardim de Mariana"><span class="brand-mark">✿</span><span>PARA MARIANA</span></a>
+      <div class="top-note music-title"><span class="vinyl-record"><img src="./audio/oriente-cover.jpeg" alt="" /></span><span class="track-copy"><small>TOCANDO AGORA</small><b>ORIENTE · O VAGABUNDO E A DAMA</b></span></div>
+      <button class="icon-button" id="pause-open" aria-label="Abrir diário e configurações"><span>✧</span></button>
+    </header>
+    <div class="chapter-label"><span>JARDIM SECRETO</span><i></i><span>FIM DE TARDE</span></div>
+    <section class="welcome" id="welcome">
+      <span class="eyebrow">UM PEQUENO REFÚGIO</span>
+      <h1>Um jardim<br /><em>para nós.</em></h1>
+      <p>Dizem que este jardim guarda uma pequena surpresa para alguém especial.</p>
+      <div class="welcome-actions">
+        <button id="start" class="start-button"><span>Nova aventura</span><b>↗</b></button>
+        <button id="continue-game" class="quiet-button" hidden>Continuar aventura</button>
+      </div>
+      <small>WASD mover <span>·</span> E interagir <span>·</span> J diário</small>
+    </section>
+    <aside class="hud" id="hud" aria-live="polite">
+      <div class="hud-top"><span class="hud-icon">✿</span><div><b id="location-name">Jardim secreto</b><small>Um passeio sem pressa</small></div></div>
+      <div class="hud-divider"></div>
+      <div class="hud-bottom"><span class="spark">✧</span><span id="story-step">Siga o caminho até a fonte</span></div>
+    </aside>
+    <div class="message" id="message"><span class="message-flower">✿</span><span id="message-text"></span></div>
+    <div class="reunion-cue" id="reunion-cue" aria-live="polite">
+      <span>UMA SURPRESA NO GAZEBO</span>
+      <strong>Guilherme está esperando no altar</strong>
+    </div>
+    <section class="story-finale story-letter" id="story-letter" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+      <div class="finale-card">
+        <span class="eyebrow" id="letter-label">CARTA 1 · O CONVITE</span>
+        <h2 id="letter-title">Uma mensagem para você</h2>
+        <p id="letter-text"></p>
+        <button id="letter-continue" class="start-button"><span>Continuar missão</span><b>↗</b></button>
+      </div>
+    </section>
+    <section class="story-finale" id="story-finale" role="dialog" aria-modal="true" aria-labelledby="finale-title">
+      <div class="finale-card">
+        <span class="eyebrow">O SEGREDO DO JARDIM</span>
+        <h2 id="finale-title">Para Mariana</h2>
+        <p class="finale-letter-text">Mariana,<br /><br />Se você chegou até aqui, significa que percorreu cada caminho deste jardim, descobriu seus pequenos segredos e encontrou cada surpresa que preparei.<br /><br />Mas existe algo que talvez você ainda não saiba: o verdadeiro motivo de tudo isso sempre foi você.<br /><br />Eu poderia simplesmente ter escrito uma mensagem dizendo o quanto gosto de você, mas achei que seria muito mais especial criar um lugar onde cada detalhe pudesse contar um pouquinho do que as palavras, às vezes, não conseguem explicar.<br /><br />Cada rosa representa um carinho, cada caminho guarda uma intenção e cada surpresa foi pensada imaginando o sorriso que você poderia dar ao encontrá-la.<br /><br />Talvez este jardim seja apenas um pequeno mundo criado dentro de um jogo, mas o carinho que coloquei nele é muito real.<br /><br />Gosto das nossas conversas, do jeito como você foi conquistando um espaço especial nos meus dias e da vontade que tenho de descobrir cada vez mais sobre você.<br /><br />Não quero tentar adivinhar o que o futuro reserva para nós. Prefiro que a vida nos surpreenda, que a gente aproveite cada momento e que, sem pressa, possamos construir lembranças bonitas.<br /><br />Se existe algo que eu gostaria que você levasse deste jardim, é a certeza de que existe alguém que dedicou tempo, criatividade e carinho para preparar algo especialmente para você.<br /><br /><strong>Obrigado por fazer parte de uma história que, mesmo ainda no começo, já significa muito para mim.</strong><br /><br />Com todo o carinho,<br /><br /><strong>Guilherme Burille.</strong></p>
+        <button id="continue-story" class="start-button"><span>Continuar o passeio</span><b>↗</b></button>
+      </div>
+    </section>
+    <section class="panel-overlay" id="journal-panel" role="dialog" aria-modal="true" aria-labelledby="journal-title">
+      <div class="panel-card journal-card">
+        <button class="panel-close" data-close="journal-panel" aria-label="Fechar diário">×</button>
+        <span class="eyebrow">CADERNO DE VIAGEM</span><h2 id="journal-title">Diário do jardim</h2>
+        <p class="panel-intro" id="journal-next"></p><div id="journal-missions" class="journal-list"></div>
+        <h3>Descobertas</h3><ul id="journal-items" class="discovery-list"></ul>
+        <button class="start-button" data-close="journal-panel"><span>Voltar ao jardim</span><b>↗</b></button>
+      </div>
+    </section>
+    <section class="panel-overlay" id="pause-panel" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="panel-card settings-card">
+        <button class="panel-close" data-close="pause-panel" aria-label="Fechar menu">×</button>
+        <span class="eyebrow">PAUSA</span><h2 id="pause-title">Seu passeio</h2>
+        <button id="journal-open" class="quiet-button">Abrir diário</button>
+        <label class="sound-row"><span>Música e sons</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.45" /></label>
+        <label class="sound-row"><span>Silenciar</span><input id="mute-audio" type="checkbox" /></label>
+        <button id="resume-game" class="start-button"><span>Continuar</span><b>↗</b></button>
+        <button id="restart-game" class="quiet-button danger-button">Reiniciar aventura</button>
+      </div>
+    </section>
+    <button id="interact" class="interact" aria-label="Interagir"><span>E</span> <b id="interaction-name">INTERAGIR</b></button>
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="joystick" id="joystick"><div class="joystick-knob" id="joystick-knob"></div></div>
+      <span class="move-hint" aria-hidden="true">MOVER</span>
+      <span class="look-hint" aria-hidden="true">DESLIZE A TELA PARA OLHAR</span>
+      <button class="mobile-journal" id="journal-mobile" aria-label="Abrir diário">☷<small>diário</small></button>
+      <button class="mobile-action" id="mobile-interact" aria-label="Interagir"><span>✧</span><small>interagir</small></button>
+    </div>
+    <footer class="footer-hint" id="footer-hint"><span>W A S D</span> mover <i></i> <span>E</span> interagir <i></i> <span>J</span> diário <i></i> <span>SHIFT</span> correr</footer>
+    <div class="loading" id="loading"><span class="loader-flower">✿</span><span>preparando nosso jardim…</span></div>
+    <script src="/vendor/three.min.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
